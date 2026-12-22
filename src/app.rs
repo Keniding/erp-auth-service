@@ -14,13 +14,18 @@ pub fn configure() -> ApplicationBuilder {
         .with_auth(|auth, _| {
             auth.session::<model::Users<User>>();
         })
-        .with_routing(|routing, _| {
+        .with_routing(|routing, config| {
             routing
                 .web(routes::web::routes)
                 .api(routes::api::routes)
                 .api_prefix("/api/v0")
                 .channels(routes::channels::routes)
+                .routes(routes::webhooks::routes)
                 .health("/up");
+
+            if config.app.debug {
+                routing.web(routes::debug::routes);
+            }
         })
         .with_middleware(|middleware, _| {
             middleware.web(|web| {
