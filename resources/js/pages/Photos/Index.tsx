@@ -16,7 +16,10 @@ export default function Index({ photos }: { photos: Photo[] }) {
                     <li key={photo.id} className="flex gap-3 py-2">
                         <Link href={`/photos/${photo.id}`}>{photo.title}</Link>
                         <Link href={`/photos/${photo.id}/edit`}>Editar</Link>
-                        <button type="button" onClick={() => confirm('¿Eliminar?') && router.delete(`/photos/${photo.id}`)}>
+                        <button
+                            type="button"
+                            onClick={() => confirm('¿Eliminar?') && router.delete(`/photos/${photo.id}`)}
+                        >
                             Eliminar
                         </button>
                     </li>

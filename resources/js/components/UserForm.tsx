@@ -59,9 +59,7 @@ export default function UserForm({ user }: UserFormProps) {
                         value={form.data.password}
                         onChange={(e) => form.setData('password', e.target.value)}
                     />
-                    {form.errors.password && (
-                        <span className="text-xs text-red-600">{form.errors.password}</span>
-                    )}
+                    {form.errors.password && <span className="text-xs text-red-600">{form.errors.password}</span>}
                 </label>
             )}
 

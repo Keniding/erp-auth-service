@@ -14,12 +14,19 @@ export default function Form({ photo }: Props) {
                 event.preventDefault();
                 if (photo) form.put(`/photos/${photo.id}`);
                 else form.post('/photos');
-
             }}
         >
-            <input placeholder="Título" value={form.data.title} onChange={(e) => form.setData('title', e.target.value)} />
+            <input
+                placeholder="Título"
+                value={form.data.title}
+                onChange={(e) => form.setData('title', e.target.value)}
+            />
             {form.errors.title && <p>{form.errors.title}</p>}
-            <input placeholder="URL de la imagen" value={form.data.url} onChange={(e) => form.setData('url', e.target.value)} />
+            <input
+                placeholder="URL de la imagen"
+                value={form.data.url}
+                onChange={(e) => form.setData('url', e.target.value)}
+            />
             {form.errors.url && <p>{form.errors.url}</p>}
             <button disabled={form.processing}>Guardar</button>
         </form>
