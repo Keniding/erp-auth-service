@@ -1,14 +1,14 @@
-use laravel::inertia::{self, props, Page};
+use crate::models::User;
+use laravel::inertia::{self, Page, props};
+use laravel::model::{create, update};
 use laravel::prelude::{Redirect, Request};
 use laravel::{OrAbort, Result};
-use laravel::model::{create, update};
-use crate::models::User;
 
 #[laravel::input]
 struct UserInput {
     name: Option<String>,
     email: Option<String>,
-    password: Option<String>
+    password: Option<String>,
 }
 
 pub async fn index() -> Result<Page> {
@@ -26,12 +26,7 @@ pub async fn store(request: Request) -> Result<Redirect> {
     let email = input.email.or_abort(422)?;
     let password = input.password.or_abort(422)?;
 
-    create!(User {
-        name,
-        email,
-        password,
-    })
-        .await?;
+    create!(User { name, email, password }).await?;
 
     Ok(Redirect::to("/users"))
 }
@@ -49,17 +44,13 @@ pub async fn update(mut user: User, request: Request) -> Result<Redirect> {
     let name = input.name.or_abort(422)?;
     let email = input.email.or_abort(422)?;
 
-    update!(user {
-        name,
-        email,
-    })
-        .await?;
+    update!(user { name, email }).await?;
 
     Ok(Redirect::back())
 }
 
 pub async fn destroy(user: User) -> Result<Redirect> {
     user.delete().await?;
-    
+
     Ok(Redirect::to("/users"))
 }
